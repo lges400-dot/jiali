@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>「好行！佳里」系列沙龍對話 - 活動報名</title>
+    <style>
+        /* 基礎重設與優雅字體 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f1; /* 搭配綠色環境議題的淡雅底色 */
+            color: #2c3e50;
+            line-height: 1.7;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* 網頁置中容器 */
+        .page-wrapper {
+            max-width: 680px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* 主視覺圖片區塊 */
+        .banner-container {
+            width: 100%;
+            border-radius: 12px 12px 0 0;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            background-color: #e2e8f0;
+            display: block;
+        }
+
+        .banner-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 內容與表單卡片 */
+        .card {
+            background: #ffffff;
+            border-radius: 0 0 12px 12px;
+            padding: 35px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            margin-bottom: 25px;
+            border-top: 8px solid #2ecc71; /* 綠色環境意象的主題色 */
+        }
+
+        /* 標題與內文 */
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a252f;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .intro-text {
+            font-size: 15px;
+            color: #57606f;
+            text-align: justify;
+            margin-bottom: 25px;
+        }
+
+        /* 灰色水平分割線 */
+        .separator-line {
+            border: 0;
+            height: 1px;
+            background: #dcdde1;
+            margin: 30px 0 15px 0;
+        }
+
+        /* 沙龍資訊標題（位於灰色線下方） */
+        h2.section-title {
+            font-size: 18px;
+            letter-spacing: 2px;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .salon-detail {
+            font-size: 14.5px;
+            margin-bottom: 20px;
+            padding-left: 10px;
+        }
+        
+        /* 修改後的深森林綠（不刺眼、更沉穩） */
+        .salon-detail font {
+            color: #1e824c; 
+            font-weight: bold;
+            background-color: #e8f5e9; /* 微帶淡綠底色，增加閱讀舒適度 */
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .location-info {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-top: 4px;
+            padding-left: 18px;
+        }
+
+        /* 表單問題欄位外殼 */
+        .form-section {
+            background: #ffffff;
+            border: 1px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            transition: border-color 0.3s;
+        }
+
+        .form-section:focus-within {
+            border-color: #2ecc71;
+        }
+
+        .question-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3436;
+            margin-bottom: 8px;
+        }
+
+        .question-desc {
+            font-size: 13.5px;
+            color: #7f8c8d;
+            margin-bottom: 12px;
+        }
+
+        .required-star {
+            color: #d63031;
+            margin-left: 4px;
+        }
+
+        /* 輸入框樣式 */
+        .input-field {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            padding: 10px 0;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+            background: transparent;
+        }
+
+        .input-field:focus {
+            border-bottom: 2px solid #2ecc71;
+        }
+
+        /* 多選與單選選項樣式 */
+        .option-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            cursor: pointer;
+            font-size: 14.5px;
+            color: #2c3e50;
+            padding: 8px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .option-item:hover {
+            background-color: #f5f6fa;
+        }
+
+        .option-item input {
+            margin-right: 12px;
+            margin-top: 5px;
+            width: 17px;
+            height: 17px;
+            accent-color: #2ecc71;
+            flex-shrink: 0;
+        }
+
+        /* 額滿鎖定樣式 */
+        .option-item.disabled {
+            color: #b2bec3;
+            cursor: not-allowed;
+            background-color: #f5f6fa;
+            text-decoration: line-through;
+        }
+        
+        .full-tag {
+            color: #d63031;
+            font-weight: bold;
+            margin-left: 8px;
+            text-decoration: none !important;
+            display: inline-block;
+        }
+
+        /* 頁尾資訊與按鈕 */
+        .footer-info {
+            font-size: 13px;
+            color: #7f8c8d;
+            text-align: center;
+            margin-top: 30px;
+            border-top: 1px solid #dcdde1;
+            padding-top: 20px;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.2);
+        }
+
+        .submit-btn:hover {
+            background-color: #27ae60;
+        }
+
+        .submit-btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        /* 手機板優化 */
+        @media (max-width: 600px) {
+            .page-wrapper { margin: 10px auto; }
+            .card { padding: 20px; }
+            .form-section { padding: 18px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <div class="banner-container">
+        <img class="banner-img" src="報名表單主視覺.png" alt="好行佳里主視覺">
+    </div>
+
+    <div class="card">
+        <h1>「好行！佳里」系列沙龍對話</h1>
+        <p class="intro-text">
+            沿著水圳前行，穿過綠蔭廊道，在行走之間重新認識佳里的城市樣貌。<br><br>
+            以人本環境、無障礙通行、行穿安全、路段縫合與綠色環境的五大議題，在佳里日常生活空間中進行沙龍對話、策展展示與公眾交流，使公共議題在不同日常場域中發生，傾聽不同世代的生活經驗與城市記憶，共同描繪人與城市水綠廊道的新願景，讓每一步都更安全、更舒適，讓「好行」成為佳里最美的生活風景。<br><br>
+            誠摯邀請您參與「好行！佳里」的系列議題沙龍！
+        </p>
+
+        <hr class="separator-line">
+        <h2 class="section-title">沙 龍 資 訊</h2>
+        
+        <div class="salon-detail">
+            <strong>▍議題一｜人本環境</strong><br>
+            時間：6/25（四）15:00-16:00 ｜ <font>限額4名</font>
+            <div class="location-info">📍 地點：晨寓咖啡｜蕭壟門市（臺南市佳里區六安里六安130號蕭壠文化園區A1館）</div>
+        </div>
+
+        <div class="salon-detail">
+            <strong>▍議題二｜無障礙通行</strong><br>
+            時間：<br>
+            &nbsp;&nbsp;❶ 7/4（六）15:00-16:00 ｜ <font>限額2名</font><br>
+            &nbsp;&nbsp;❷ 7/5（日）15:00-16:00 ｜ <font>限額2名</font>
+            <div class="location-info">📍 地點：啾咖哩（臺南市佳里區中山路292巷9號，佳里中山公有零售市場內）</div>
+        </div>
+
+        <div class="salon-detail">
+            <strong>▍議題三｜行穿安全</strong><br>
+            時間：<br>
+            &nbsp;&nbsp;❶ 7/10（五）14:00-15:00 ｜ <font>限額2名</font><br>
+            &nbsp;&nbsp;❷ 7/11（六）14:00-15:00 ｜ <font>限額2名</font>
+            <div class="location-info">📍 地點：自分咖啡（臺南市佳里區東寧里和平街146號）</div>
+        </div>
+
+        <div class="salon-detail">
+            <strong>▍議題四｜路段縫合</strong><br>
+            時間：<br>
+            &nbsp;&nbsp;❶ 7/19（日）15:00-16:00 ｜ <font>限額2名</font><br>
+            &nbsp;&nbsp;❷ 7/20（一）15:00-16:00 ｜ <font>限額2名</font>
+            <div class="location-info">📍 地點：恆霖咖啡（臺南市佳里區安西里光復路363號）</div>
+        </div>
+
+        <div class="salon-detail">
+            <strong>▍議題五｜綠色環境</strong><br>
+            時間：<br>
+            &nbsp;&nbsp;❶ 公園道場次 8/1（六）19:00-20:00 ｜ <font>限額2名</font><br>
+            &nbsp;&nbsp;❷ 水圳道場次 8/15（六）19:00-20:00 ｜ <font>限額2名</font>
+            <div class="location-info">📍 地點：厝內豆花（臺南市佳里區建南里仁愛路350號1F，漚汪阿娥海鮮意麵－佳里店店內）</div>
+        </div>
+    </div>
+
+    <form id="registrationForm">
+        
+        <div class="form-section">
+            <div class="question-title">姓名<span class="required-star">*</span></div>
+            <input type="text" id="name" class="input-field" placeholder="您的回答" required>
+        </div>
+
+        <div class="form-section">
+            <div class="question-title">聯絡電話<span class="required-star">*</span></div>
+            <input type="tel" id="phone" class="input-field" placeholder="您的回答" required>
+        </div>
+
+        <div class="form-section">
+            <div class="question-title">電子信箱<span class="required-star">*</span></div>
+            <div class="question-desc">屆時將會發出報名成功確認信，請務必填寫正確。</div>
+            <input type="email" id="email" class="input-field" placeholder="您的回答" required>
+        </div>
+
+        <div class="form-section">
+            <div class="question-title">目前的工作 / 身分是什麼呢？<span class="required-star">*</span></div>
+            <div class="question-desc">例如：學生、上班族、自由工作者、家庭照顧者、退休、其他等。</div>
+            <input type="text" id="identity" class="input-field" placeholder="您的回答" required>
+        </div>
+
+        <div class="form-section">
+            <div class="question-title">目前任職 / 就讀的單位是？<span class="required-star">*</span></div>
+            <div class="question-desc">若不方便填寫，也可以簡單寫「自由工作者」、「學生」、「暫無」或「不便透露」。</div>
+            <input type="text" id="organization" class="input-field" placeholder="您的回答" required>
+        </div>
+
+        <div class="form-section">
+            <div class="question-title">參與場次（可複選）<span class="required-star">*</span></div>
+            <div class="option-list" id="session-options">
+                <label class="option-item" data-session="topic1">
+                    <input type="checkbox" name="sessions" value="議題一｜人本環境(6/25)">
+                    <span>議題一｜人本環境－6/25（四）15:00-16:00 ｜ 限額4名</span>
+                </label>
+                <label class="option-item" data-session="topic2-1">
+                    <input type="checkbox" name="sessions" value="議題二｜無障礙通行❶(7/4)">
+                    <span>議題二｜無障礙通行－❶ 7/4（六）15:00-16:00 ｜ 限額2名</span>
+                </label>
+                <label class="option-item" data-session="topic2-2">
+                    <input type="checkbox" name="sessions" value="議題二｜無障礙通行❷(7/5)">
+                    <span>議題二｜無障礙通行－❷ 7/5（日）15:00-16:00 ｜ 限額2名</span>
+                </label>
+                <label class="option-item" data-session="topic3-1">
+                    <input type="checkbox" name="sessions" value="議題三｜行穿安全❶(7/10)">
+                    <span>議題三｜行穿安全－❶ 7/10（五）14:00-15:00 ｜ 限額2名</span>
+                </label>
+                <label class="option-item" data-session="topic3-2">
+                    <input type="checkbox" name="sessions" value="議題三｜行穿安全❷(7/11)">
+                    <span>議題三｜行穿安全－❷ 7/11（六）14:00-15:00 ｜ 限額2名</span>
+                </label>
+                <label class="option-item" data-session="topic4-1">
+                    <input type="checkbox" name="sessions" value="議題四｜路段縫合❶(7/19)">
+                    <span>議題四｜路段縫合－❶ 7/19（日）15:00-16:00 ｜ 限額2名</span>
+                </label>
+                <label class="option-item" data-session="topic4-2">
+                    <input type="checkbox" name="sessions" value="議題四｜路段縫合❷(7/20)">
+                    <span>議題四｜路段縫合－❷ 7/20（一）15:00-16:00 ｜ 限額2名</span>
+                </label>
+                <label class="option-item" data-session="topic5-1">
+                    <input type="checkbox" name="sessions" value="議題五｜綠色環境❶(8/1)">
+                    <span>議題五｜綠色環境－❶ 公園道場次 8/1（六）19:00-20:00 ｜ 限額2名</span>
+                </label>
+                <label class="option-item" data-session="topic5-2">
+                    <input type="checkbox" name="sessions" value="議題五｜綠色環境❷(8/15)">
+                    <span>議題五｜綠色環境－❷ 水圳道場次 8/15（六）19:00-20:00 ｜ 限額2名</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="question-title">各場次皆會提供簡易點心，惟餐點皆為葷食，敬請留意。<span class="required-star">*</span></div>
+            <div class="option-list">
+                <label class="option-item">
+                    <input type="radio" name="diet" required>
+                    <div>好的，我了解！</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="question-title">因名額有限，將依報名順序錄取，請收確認信。<span class="required-star">*</span></div>
+            <div class="option-list">
+                <label class="option-item">
+                    <input type="radio" name="notice" required>
+                    <div>好的，了解！</div>
+                </label>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">提交報名表單</button>
+    </form>
+
+    <div class="footer-info">
+        <p>━━━━ 辦 理 單 位 ━━━━</p>
+        <p style="margin-top: 5px;"><strong>主辦單位：</strong>臺南市政府都市發展局</p>
+        <p><strong>承辦單位：</strong>禾拓規劃設計顧問有限公司</p>
+        <p style="font-size: 12px; color:#95a5a6; margin-top: 5px;"><strong>協力店家群：</strong>晨寓咖啡｜蕭壟門市、啾咖哩、自分咖啡、霖霖咖啡、厝內豆花</p>
+        <p style="margin-top: 15px; background: #eef2f3; padding: 10px; border-radius: 6px; display: inline-block;">
+            📞 <strong>如有任何疑問請聯繫：</strong> 06-6323703 #11、12 ｜ 王小姐、黃小姐
+        </p>
+    </div>
+
+</div>
+
+<script>
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbwAljaCmuWj7kxO7bTchI58iIAgx68Uhx6d7PDLQv9s1odOPvHo3Pl7PO89PY-5BB17Rg/exec";
+
+    // 頁面加載時，自動去後台檢查哪些場次已經滿人
+    window.addEventListener('DOMContentLoaded', () => {
+        fetch(GAS_URL)
+        .then(response => response.json())
+        .then(fullStatuses => {
+            for (let sessionKey in fullStatuses) {
+                if (fullStatuses[sessionKey] === true) {
+                    const label = document.querySelector(`[data-session="${sessionKey}"]`);
+                    if (label) {
+                        label.classList.add('disabled');
+                        const checkbox = label.querySelector('input');
+                        checkbox.disabled = true;
+                        
+                        const span = label.querySelector('span');
+                        if(span && !span.innerHTML.includes('❌已額滿')) {
+                            span.innerHTML += '<span class="full-tag">(❌已額滿)</span>';
+                        }
+                    }
+                }
+            }
+        }).catch(err => console.error("無法取得額滿狀態", err));
+    });
+
+    // 處理表單提交
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const checkboxes = document.querySelectorAll('input[name="sessions"]:checked');
+        if(checkboxes.length === 0) {
+            alert('請至少選擇一個欲參與的場次！');
+            return;
+        }
+
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true;
+        submitBtn.innerText = '資料提交中，請稍候...';
+
+        let selectedSessions = [];
+        checkboxes.forEach(cb => selectedSessions.push(cb.value));
+
+        const formData = new URLSearchParams();
+        formData.append('name', document.getElementById('name').value);
+        formData.append('phone', document.getElementById('phone').value);
+        formData.append('email', document.getElementById('email').value);
+        formData.append('identity', document.getElementById('identity').value);
+        formData.append('organization', document.getElementById('organization').value);
+        formData.append('sessions', JSON.stringify(selectedSessions));
+
+        fetch(GAS_URL, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.result === 'success') {
+                alert('🎉 報名成功！感謝您的參與。');
+                location.reload();
+            } else {
+                alert('失敗：' + data.message);
+                submitBtn.disabled = false;
+                submitBtn.innerText = '提交報名表單';
+            }
+        })
+        .catch(err => {
+            alert('系統錯誤，請稍後再試或聯繫主辦單位。');
+            submitBtn.disabled = false;
+            submitBtn.innerText = '提交報名表單';
+        });
+    });
+</script>
+
+</body>
+</html>
